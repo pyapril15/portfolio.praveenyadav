@@ -16,8 +16,8 @@ const revalidateBodySchema = z.object({
 });
 
 function safeEquals(a: string, b: string): boolean {
-  const bufA = Buffer.from(a);
-  const bufB = Buffer.from(b);
+  const bufA = new TextEncoder().encode(a);
+  const bufB = new TextEncoder().encode(b);
   if (bufA.length !== bufB.length) return false;
   return timingSafeEqual(bufA, bufB);
 }
