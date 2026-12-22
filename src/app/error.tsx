@@ -1,17 +1,22 @@
-"use client";
+"use client"
 
-import { useEffect } from "react";
-import { ErrorState } from "@/components/states/error-state";
+import { useEffect } from "react"
+import { ErrorState } from "@/components/states/error-state"
+import { logger } from "@/lib/logger"
 
 interface ErrorPageProps {
-  error: Error & { digest?: string };
-  reset: () => void;
+  error: Error & { digest?: string }
+  reset: () => void
 }
 
 export default function ErrorPage({ error, reset }: ErrorPageProps) {
   useEffect(() => {
-    console.error("Unhandled route error:", error);
-  }, [error]);
+    logger.error("Unhandled route error.", {
+      scope: "app.error-boundary",
+      code: error.digest,
+      error,
+    })
+  }, [error])
 
   return (
     <main className="min-h-screen bg-[#FFFFFF] flex items-center justify-center px-4 py-16">
@@ -24,5 +29,5 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
         />
       </div>
     </main>
-  );
+  )
 }

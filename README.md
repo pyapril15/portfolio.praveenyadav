@@ -119,6 +119,17 @@ Environment variables (placeholders in `.env.example`, no secrets committed):
 - **Required:** `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 - **Optional:** `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `REVALIDATE_SECRET`
 
+### Environment Separation
+
+| Variable | Development (`.env.local`) | Production (Vercel Env Vars) |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` | `https://portfolio.praveenyadav.in` |
+| `NEXT_PUBLIC_SUPABASE_URL` | Project Supabase URL | Same project Supabase URL |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Public `sb_publishable_...` key | Same public `sb_publishable_...` key |
+| `UPSTASH_REDIS_REST_URL` | Optional dev Upstash REST URL | Production Upstash REST URL |
+| `UPSTASH_REDIS_REST_TOKEN` | Optional dev Upstash REST token | Production Upstash REST token |
+| `REVALIDATE_SECRET` | Dev random secret | Strong 32+ char random secret |
+
 Legacy `/portfolio` and `/portfolio/:path*` routes permanently redirect (`308`) to `/projects`.
 
 ## Author & Contact

@@ -13,6 +13,10 @@ tsconfig.tsbuildinfo
 
 # Environment variables (keep .env.example committed)
 .env
+.env.local
+.env.development
+.env.production
+.env.*.local
 .env.*
 !.env.example
 
